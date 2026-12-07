@@ -1,0 +1,191 @@
+############################################################
+PROBLEME DE TRANSPORT N°5 (3 fournisseurs x 3 clients)
+Methode initiale choisie : Nord-Ouest
+############################################################
+
+=== Matrice des couts unitaires ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        |  5 |  7 |  8 |         25 |
+| P2        |  6 |  8 |  5 |         25 |
+| P3        |  6 |  7 |  7 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+
+--- Proposition initiale : Methode Nord-Ouest ---
+  Case (P1, C1) <- 25
+  Case (P2, C1) <- 10
+  Case (P2, C2) <- 15
+  Case (P3, C2) <- 5
+  Case (P3, C3) <- 20
+
+=== Proposition initiale obtenue ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        | 25 |  0 |  0 |         25 |
+| P2        | 10 | 15 |  0 |         25 |
+| P3        |  0 |  5 | 20 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+  Cout initial = 480
+
+============================================================
+ITERATION 1
+============================================================
+
+=== Proposition de transport ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        | 25 |  0 |  0 |         25 |
+| P2        | 10 | 15 |  0 |         25 |
+| P3        |  0 |  5 | 20 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+  Cout total actuel = 480
+  Proposition non degeneree (arbre couvrant valide).
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=1, E(P3)=0
+    Clients      : E(C1)=-5, E(C2)=-7, E(C3)=-7
+
+=== Table des couts potentiels ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  5 |  7 |  7 |
+| P2   |  6 |  8 |  8 |
+| P3   |  5 |  7 |  7 |
++------+----+----+----+
+
+=== Table des couts marginaux ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  0 |  0 |  1 |
+| P2   |  0 |  0 | -3 |
+| P3   |  1 |  0 |  0 |
++------+----+----+----+
+
+  Meilleure arete ameliorante : (P2, C3) avec cout marginal = -3
+  Cycle detecte : C3 -> P2 -> C2 -> P3 -> C3
+  Maximisation sur le cycle :
+    (+) (P2, C3) : 0 + delta
+    (-) (P2, C2) : 15 - delta >= 0  (max 15)
+    (+) (P3, C2) : 5 + delta
+    (-) (P3, C3) : 20 - delta >= 0  (max 20)
+  => Quantite deplacee delta = 15
+  => Arete(s) supprimee(s) de la base : (P2, C2)
+
+============================================================
+ITERATION 2
+============================================================
+
+=== Proposition de transport ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        | 25 |  0 |  0 |         25 |
+| P2        | 10 |  0 | 15 |         25 |
+| P3        |  0 | 20 |  5 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+  Cout total actuel = 435
+  Proposition non degeneree (arbre couvrant valide).
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=1, E(P3)=3
+    Clients      : E(C1)=-5, E(C2)=-4, E(C3)=-4
+
+=== Table des couts potentiels ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  5 |  4 |  4 |
+| P2   |  6 |  5 |  5 |
+| P3   |  8 |  7 |  7 |
++------+----+----+----+
+
+=== Table des couts marginaux ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  0 |  3 |  4 |
+| P2   |  0 |  3 |  0 |
+| P3   | -2 |  0 |  0 |
++------+----+----+----+
+
+  Meilleure arete ameliorante : (P3, C1) avec cout marginal = -2
+  Cycle detecte : P3 -> C1 -> P2 -> C3 -> P3
+  Maximisation sur le cycle :
+    (+) (P3, C1) : 0 + delta
+    (-) (P2, C1) : 10 - delta >= 0  (max 10)
+    (+) (P2, C3) : 15 + delta
+    (-) (P3, C3) : 5 - delta >= 0  (max 5)
+  => Quantite deplacee delta = 5
+  => Arete(s) supprimee(s) de la base : (P3, C3)
+
+============================================================
+ITERATION 3
+============================================================
+
+=== Proposition de transport ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        | 25 |  0 |  0 |         25 |
+| P2        |  5 |  0 | 20 |         25 |
+| P3        |  5 | 20 |  0 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+  Cout total actuel = 425
+  Proposition non degeneree (arbre couvrant valide).
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=1, E(P3)=1
+    Clients      : E(C1)=-5, E(C2)=-6, E(C3)=-4
+
+=== Table des couts potentiels ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  5 |  6 |  4 |
+| P2   |  6 |  7 |  5 |
+| P3   |  6 |  7 |  5 |
++------+----+----+----+
+
+=== Table des couts marginaux ===
++------+----+----+----+
+|      | C1 | C2 | C3 |
++------+----+----+----+
+| P1   |  0 |  1 |  4 |
+| P2   |  0 |  1 |  0 |
+| P3   |  0 |  0 |  2 |
++------+----+----+----+
+
+  Tous les couts marginaux sont >= 0 : PROPOSITION OPTIMALE !
+
+============================================================
+RESULTAT FINAL OPTIMAL
+============================================================
+
+=== Proposition de transport optimale ===
++-----------+----+----+----+------------+
+|           | C1 | C2 | C3 | Provisions |
++-----------+----+----+----+------------+
+| P1        | 25 |  0 |  0 |         25 |
+| P2        |  5 |  0 | 20 |         25 |
+| P3        |  5 | 20 |  0 |         25 |
++-----------+----+----+----+------------+
+| Commandes | 35 | 20 | 20 |         75 |
++-----------+----+----+----+------------+
+  Cout minimal de transport = 425
+
+Termine en 3 iteration(s). Cout optimal = 425.

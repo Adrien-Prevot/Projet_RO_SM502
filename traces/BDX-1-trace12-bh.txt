@@ -1,0 +1,178 @@
+############################################################
+PROBLEME DE TRANSPORT N°12 (10 fournisseurs x 16 clients)
+Methode initiale choisie : Balas-Hammer
+############################################################
+
+=== Matrice des couts unitaires ===
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+|           |  C1 |  C2 |  C3 |  C4 |  C5 |  C6 |  C7 |  C8 |  C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 | Provisions |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| P1        | 186 | 185 | 184 | 183 | 182 | 181 | 180 | 179 | 178 | 177 | 176 | 175 | 174 | 173 | 172 | 171 |        160 |
+| P2        | 166 | 165 | 164 | 163 | 162 | 161 | 160 | 159 | 158 | 157 | 156 | 155 | 154 | 153 | 152 | 151 |        160 |
+| P3        | 156 | 155 | 154 | 153 | 152 | 151 | 150 | 149 | 148 | 147 | 146 | 145 | 144 | 143 | 142 | 141 |        160 |
+| P4        | 136 | 135 | 134 | 133 | 132 | 131 | 130 | 129 | 128 | 127 | 126 | 125 | 124 | 123 | 122 | 121 |        160 |
+| P5        | 116 | 115 | 114 | 113 | 112 | 111 | 110 | 109 | 108 | 107 | 106 | 105 | 104 | 103 | 102 | 101 |        160 |
+| P6        |  96 |  95 |  94 |  93 |  92 |  91 |  90 |  89 |  88 |  87 |  86 |  85 |  84 |  83 |  82 |  81 |        160 |
+| P7        |  76 |  75 |  74 |  73 |  72 |  71 |  70 |  69 |  68 |  67 |  66 |  65 |  64 |  63 |  62 |  61 |        160 |
+| P8        |  56 |  55 |  54 |  53 |  52 |  51 |  50 |  49 |  48 |  47 |  46 |  45 |  44 |  43 |  42 |  41 |        160 |
+| P9        |  36 |  35 |  34 |  33 |  32 |  31 |  30 |  29 |  28 |  27 |  26 |  25 |  24 |  23 |  22 |  21 |        160 |
+| P10       |  16 |  15 |  14 |  13 |  12 |  11 |  10 |   9 |   8 |   7 |   6 |   5 |   4 |   3 |   2 |   1 |        160 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| Commandes | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |       1600 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+
+--- Proposition initiale : Methode de Balas-Hammer ---
+  Etape 1 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C12, Colonne C13, Colonne C14, Colonne C15, Colonne C16)
+    -> Choix sur Colonne C16 : arete (P10, C16) [cout=1] <- 100
+  Etape 2 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C12, Colonne C13, Colonne C14, Colonne C15)
+    -> Choix sur Colonne C15 : arete (P10, C15) [cout=2] <- 60
+  Etape 3 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C12, Colonne C13, Colonne C14, Colonne C15)
+    -> Choix sur Colonne C14 : arete (P9, C14) [cout=23] <- 100
+  Etape 4 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C12, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C13 : arete (P9, C13) [cout=24] <- 60
+  Etape 5 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C12, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C12 : arete (P8, C12) [cout=45] <- 100
+  Etape 6 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C11 : arete (P8, C11) [cout=46] <- 60
+  Etape 7 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C10, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C10 : arete (P7, C10) [cout=67] <- 100
+  Etape 8 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C9 : arete (P7, C9) [cout=68] <- 60
+  Etape 9 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C8, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C8 : arete (P6, C8) [cout=89] <- 100
+  Etape 10 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C7 : arete (P6, C7) [cout=90] <- 60
+  Etape 11 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C6, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C6 : arete (P5, C6) [cout=111] <- 100
+  Etape 12 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C5 : arete (P5, C5) [cout=112] <- 60
+  Etape 13 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C4, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C4 : arete (P4, C4) [cout=133] <- 100
+  Etape 14 | Penalite max = 20 (Colonne C1, Colonne C2, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C3 : arete (P4, C3) [cout=134] <- 60
+  Etape 15 | Penalite max = 10 (Colonne C1, Colonne C2, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C2 : arete (P3, C2) [cout=155] <- 100
+  Etape 16 | Penalite max = 10 (Colonne C1, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C1 : arete (P3, C1) [cout=156] <- 60
+  Etape 17 | Penalite max = 20 (Colonne C1, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13, Colonne C15)
+    -> Choix sur Colonne C15 : arete (P2, C15) [cout=152] <- 40
+  Etape 18 | Penalite max = 20 (Colonne C1, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11, Colonne C13)
+    -> Choix sur Colonne C13 : arete (P2, C13) [cout=154] <- 40
+  Etape 19 | Penalite max = 20 (Colonne C1, Colonne C3, Colonne C5, Colonne C7, Colonne C9, Colonne C11)
+    -> Choix sur Colonne C11 : arete (P2, C11) [cout=156] <- 40
+  Etape 20 | Penalite max = 20 (Colonne C1, Colonne C3, Colonne C5, Colonne C7, Colonne C9)
+    -> Choix sur Colonne C9 : arete (P2, C9) [cout=158] <- 40
+  Etape 21 (derniere ligne/colonne) : arete (P1, C7) [cout=180] <- 40
+  Etape 22 (derniere ligne/colonne) : arete (P1, C5) [cout=182] <- 40
+  Etape 23 (derniere ligne/colonne) : arete (P1, C3) [cout=184] <- 40
+  Etape 24 (derniere ligne/colonne) : arete (P1, C1) [cout=186] <- 40
+
+=== Proposition initiale obtenue ===
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+|           |  C1 |  C2 |  C3 |  C4 |  C5 |  C6 |  C7 |  C8 |  C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 | Provisions |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| P1        |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P2        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |        160 |
+| P3        |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P4        |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P5        |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P6        |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P7        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P8        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |        160 |
+| P9        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |        160 |
+| P10       |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |        160 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| Commandes | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |       1600 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+  Cout initial = 154400
+
+============================================================
+ITERATION 1
+============================================================
+
+=== Proposition de transport ===
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+|           |  C1 |  C2 |  C3 |  C4 |  C5 |  C6 |  C7 |  C8 |  C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 | Provisions |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| P1        |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P2        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |        160 |
+| P3        |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P4        |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P5        |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P6        |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P7        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P8        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |        160 |
+| P9        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |        160 |
+| P10       |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |        160 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| Commandes | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |       1600 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+  Cout total actuel = 154400
+  Proposition degeneree (24 aretes pour 25 attendues dans un arbre).
+  Graphe non connexe (2 sous-graphes connexes) :
+    Sous-graphe 1 : sommets [P1, P3, P4, P5, P6, C1, C2, C3, C4, C5, C6, C7, C8] | aretes [(P1, C1), (P1, C3), (P1, C5), (P1, C7), (P3, C1), (P3, C2), (P4, C3), (P4, C4), (P5, C5), (P5, C6), (P6, C7), (P6, C8)]
+    Sous-graphe 2 : sommets [P2, P7, P8, P9, P10, C9, C10, C11, C12, C13, C14, C15, C16] | aretes [(P2, C9), (P2, C11), (P2, C13), (P2, C15), (P7, C9), (P7, C10), (P8, C11), (P8, C12), (P9, C13), (P9, C14), (P10, C15), (P10, C16)]
+  + Ajout d'arete fictive (flux 0) : (P10, C8) [cout=9]
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=-20, E(P3)=-30, E(P4)=-50, E(P5)=-70, E(P6)=-90, E(P7)=-110, E(P8)=-130, E(P9)=-150, E(P10)=-170
+    Clients      : E(C1)=-186, E(C2)=-185, E(C3)=-184, E(C4)=-183, E(C5)=-182, E(C6)=-181, E(C7)=-180, E(C8)=-179, E(C9)=-178, E(C10)=-177, E(C11)=-176, E(C12)=-175, E(C13)=-174, E(C14)=-173, E(C15)=-172, E(C16)=-171
+
+=== Table des couts potentiels ===
++------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|      |  C1 |  C2 |  C3 |  C4 |  C5 |  C6 |  C7 |  C8 |  C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 |
++------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+| P1   | 186 | 185 | 184 | 183 | 182 | 181 | 180 | 179 | 178 | 177 | 176 | 175 | 174 | 173 | 172 | 171 |
+| P2   | 166 | 165 | 164 | 163 | 162 | 161 | 160 | 159 | 158 | 157 | 156 | 155 | 154 | 153 | 152 | 151 |
+| P3   | 156 | 155 | 154 | 153 | 152 | 151 | 150 | 149 | 148 | 147 | 146 | 145 | 144 | 143 | 142 | 141 |
+| P4   | 136 | 135 | 134 | 133 | 132 | 131 | 130 | 129 | 128 | 127 | 126 | 125 | 124 | 123 | 122 | 121 |
+| P5   | 116 | 115 | 114 | 113 | 112 | 111 | 110 | 109 | 108 | 107 | 106 | 105 | 104 | 103 | 102 | 101 |
+| P6   |  96 |  95 |  94 |  93 |  92 |  91 |  90 |  89 |  88 |  87 |  86 |  85 |  84 |  83 |  82 |  81 |
+| P7   |  76 |  75 |  74 |  73 |  72 |  71 |  70 |  69 |  68 |  67 |  66 |  65 |  64 |  63 |  62 |  61 |
+| P8   |  56 |  55 |  54 |  53 |  52 |  51 |  50 |  49 |  48 |  47 |  46 |  45 |  44 |  43 |  42 |  41 |
+| P9   |  36 |  35 |  34 |  33 |  32 |  31 |  30 |  29 |  28 |  27 |  26 |  25 |  24 |  23 |  22 |  21 |
+| P10  |  16 |  15 |  14 |  13 |  12 |  11 |  10 |   9 |   8 |   7 |   6 |   5 |   4 |   3 |   2 |   1 |
++------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+
+=== Table des couts marginaux ===
++------+----+----+----+----+----+----+----+----+----+-----+-----+-----+-----+-----+-----+-----+
+|      | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 |
++------+----+----+----+----+----+----+----+----+----+-----+-----+-----+-----+-----+-----+-----+
+| P1   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P2   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P3   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P4   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P5   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P6   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P7   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P8   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P9   |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
+| P10  |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |
++------+----+----+----+----+----+----+----+----+----+-----+-----+-----+-----+-----+-----+-----+
+
+  Tous les couts marginaux sont >= 0 : PROPOSITION OPTIMALE !
+
+============================================================
+RESULTAT FINAL OPTIMAL
+============================================================
+
+=== Proposition de transport optimale ===
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+|           |  C1 |  C2 |  C3 |  C4 |  C5 |  C6 |  C7 |  C8 |  C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 | Provisions |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| P1        |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P2        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |  40 |   0 |        160 |
+| P3        |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P4        |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P5        |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P6        |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P7        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |   0 |   0 |        160 |
+| P8        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |   0 |   0 |        160 |
+| P9        |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |   0 |   0 |        160 |
+| P10       |   0 |   0 |   0 |   0 |   0 |   0 |   0 |  0* |   0 |   0 |   0 |   0 |   0 |   0 |  60 | 100 |        160 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+| Commandes | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |       1600 |
++-----------+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+------------+
+  Cout minimal de transport = 154400
+
+Termine en 1 iteration(s). Cout optimal = 154400.

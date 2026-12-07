@@ -1,0 +1,56 @@
+GUIDE DE LECTURE DES GRAPHES — ETUDE DE COMPLEXITE (SM502)
+=========================================================
+
+Ce fichier explique les 3 figures generees par analyser_complexite.py
+a partir d'un seul fichier CSV. Les moyennes sont calculees sur le nombre
+reel d'essais disponibles pour chaque taille n (meme si certains paliers
+sont incomplets, ex. 41 essais a n=4000 ou 5 essais a n=10000).
+
+
+1. <prefixe>_moyennes_nuages.png
+--------------------------------
+- Ce que montre le graphe : 6 sous-graphes (theta_NO, theta_BH, t_NO, t_BH,
+  theta_NO + t_NO, theta_BH + t_BH) avec les points de chaque essai et la
+  courbe moyenne reliee par taille n.
+- Ce qui est compare : la dispersion des essais individuels par rapport a
+  la moyenne pour chaque palier n.
+- Pourquoi : verifier si le temps est stable ou tres variable d'un tirage
+  aleatoire a l'autre, et reperer les cas plus lents.
+- Comment interpreter :
+  * Points serres autour de la courbe rouge = comportement regulier.
+  * Points tres eparpilles vers le haut = forte sensibilite aux donnees
+    (frequent sur le marche-pied selon le nombre d'iterations/cycles).
+  * Attention aux paliers avec peu d'essais (ex. N=5) : la moyenne est
+    moins stabilisee que pour N=100.
+
+
+2. <prefixe>_loglog_moyennes.png
+--------------------------------
+- Ce que montre le graphe : les 6 courbes de moyennes en echelle log-log
+  (axe X et axe Y en logarithme), avec l'exposant empirique k estime.
+- Ce qui est compare : le taux de croissance des differentes etapes
+  (initialisation vs marche-pied, et totals NO vs BH) quand n augmente.
+- Pourquoi : identifier la classe de complexite asymptotique (O(log n), O(n),
+  O(n log n), O(n^2), O(n^k) avec k > 2, ou O(k^n)) sur la zone lineaire.
+- Comment interpreter :
+  * Une droite en log-log indique une loi puissance en O(n^k).
+  * La pente k donne l'ordre de grandeur : k ~ 1 (lineaire), k ~ 2
+    (quadratique), k ~ 2,5 a 3 (polynomiale elevee / cubique).
+  * Ne pas sur-interpreter les tout petits n ou les temps nuls/proches de
+    zero (arrondis d'horloge) qui faussent localement la pente.
+
+
+3. <prefixe>_ratio_NO_BH.png
+----------------------------
+- Ce que montre le graphe : le ratio (theta_NO + t_NO) / (theta_BH + t_BH)
+  pour chaque essai (points) et sa moyenne par taille n (courbe rouge),
+  avec une ligne horizontale a 1.
+- Ce qui est compare : le temps total de la strategie "Nord-Ouest +
+  marche-pied" face a "Balas-Hammer + marche-pied" sur les memes tailles n.
+- Pourquoi : voir si le temps gagne par Balas-Hammer a l'initialisation
+  compense le cout de calcul de ses penalites et de son marche-pied.
+- Comment interpreter :
+  * Ratio > 1 : la strategie NO + marche-pied est plus lente que BH +
+    marche-pied (BH est globalement plus rapide sur ce palier).
+  * Ratio < 1 : NO + marche-pied est plus rapide que BH + marche-pied.
+  * Ratio ~ 1 : les deux approches ont un cout global equivalent.
