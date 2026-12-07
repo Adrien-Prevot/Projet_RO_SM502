@@ -1,0 +1,89 @@
+############################################################
+PROBLEME DE TRANSPORT N°2 (2 fournisseurs x 2 clients)
+Methode initiale choisie : Balas-Hammer
+############################################################
+
+=== Matrice des couts unitaires ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        |  10 |  20 |        100 |
+| P2        |  30 |  10 |        100 |
++-----------+-----+-----+------------+
+| Commandes | 100 | 100 |        200 |
++-----------+-----+-----+------------+
+
+--- Proposition initiale : Methode de Balas-Hammer ---
+  Etape 1 | Penalite max = 20 (Ligne P2, Colonne C1)
+    -> Choix sur Ligne P2 : arete (P2, C2) [cout=10] <- 100
+  Etape 2 (derniere ligne/colonne) : arete (P1, C1) [cout=10] <- 100
+
+=== Proposition initiale obtenue ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        | 100 |   0 |        100 |
+| P2        |   0 | 100 |        100 |
++-----------+-----+-----+------------+
+| Commandes | 100 | 100 |        200 |
++-----------+-----+-----+------------+
+  Cout initial = 2000
+
+============================================================
+ITERATION 1
+============================================================
+
+=== Proposition de transport ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        | 100 |   0 |        100 |
+| P2        |   0 | 100 |        100 |
++-----------+-----+-----+------------+
+| Commandes | 100 | 100 |        200 |
++-----------+-----+-----+------------+
+  Cout total actuel = 2000
+  Proposition degeneree (2 aretes pour 3 attendues dans un arbre).
+  Graphe non connexe (2 sous-graphes connexes) :
+    Sous-graphe 1 : sommets [P1, C1] | aretes [(P1, C1)]
+    Sous-graphe 2 : sommets [P2, C2] | aretes [(P2, C2)]
+  + Ajout d'arete fictive (flux 0) : (P1, C2) [cout=20]
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=-10
+    Clients      : E(C1)=-10, E(C2)=-20
+
+=== Table des couts potentiels ===
++------+----+----+
+|      | C1 | C2 |
++------+----+----+
+| P1   | 10 | 20 |
+| P2   |  0 | 10 |
++------+----+----+
+
+=== Table des couts marginaux ===
++------+----+----+
+|      | C1 | C2 |
++------+----+----+
+| P1   |  0 |  0 |
+| P2   | 30 |  0 |
++------+----+----+
+
+  Tous les couts marginaux sont >= 0 : PROPOSITION OPTIMALE !
+
+============================================================
+RESULTAT FINAL OPTIMAL
+============================================================
+
+=== Proposition de transport optimale ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        | 100 |  0* |        100 |
+| P2        |   0 | 100 |        100 |
++-----------+-----+-----+------------+
+| Commandes | 100 | 100 |        200 |
++-----------+-----+-----+------------+
+  Cout minimal de transport = 2000
+
+Termine en 1 iteration(s). Cout optimal = 2000.
