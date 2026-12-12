@@ -385,7 +385,7 @@ def marche_pied_rapide(couts, flux_initial):
 def lancer_etude(tailles_n, nb_essais, graine=42):
     """
     Exécute les tirages aléatoires pour chaque taille n, enregistre tous les temps
-    dans resultats_temps.csv (au fur et à mesure), puis génère les graphiques.
+    dans resultats_temps.csv à chaque essai, puis génère les graphiques.
     """
     os.makedirs(DOSSIER_RESULTATS, exist_ok=True)
     chemin_csv = os.path.join(DOSSIER_RESULTATS, "resultats_temps.csv")
@@ -396,9 +396,10 @@ def lancer_etude(tailles_n, nb_essais, graine=42):
     with open(chemin_csv, "w", newline="", encoding="utf-8") as f_csv:
         ecrivain = csv.writer(f_csv)
         ecrivain.writerow(["n", "essai", "theta_NO", "theta_BH", "t_NO", "t_BH"])
+        f_csv.flush()
 
         for n in tailles_n:
-            print(f"\n--- Taille n = {n} ({nb_essais} tirages) ---")
+            print(f"\n--- Taille n = {n} ({nb_essais} tirages) ---", flush=True)
             for k in range(1, nb_essais + 1):
                 couts, provisions, commandes = generer_probleme_aleatoire(n, generateur)
 
@@ -425,12 +426,22 @@ def lancer_etude(tailles_n, nb_essais, graine=42):
                 ligne = (n, k, theta_no, theta_bh, t_no, t_bh)
                 resultats.append(ligne)
                 ecrivain.writerow(ligne)
+                f_csv.flush()
 
-            # Sauvegarde immédiate après chaque n pour ne rien perdre si on interrompt
-            f_csv.flush()
+                if k % 5 == 0 or k == nb_essais:
+                    print(
+                        f"  n={n} : essai {k}/{nb_essais} "
+                        f"(theta_NO={theta_no:.4f}s, theta_BH={theta_bh:.4f}s, "
+                        f"t_NO={t_no:.4f}s, t_BH={t_bh:.4f}s)",
+                        flush=True,
+                    )
+
             max_no = max(r[2] + r[4] for r in resultats if r[0] == n)
             max_bh = max(r[3] + r[5] for r in resultats if r[0] == n)
-            print(f"  Termine pour n={n} | pire total NO={max_no:.4f}s | pire total BH={max_bh:.4f}s")
+            print(
+                f"  Termine pour n={n} | pire total NO={max_no:.4f}s | pire total BH={max_bh:.4f}s",
+                flush=True,
+            )
 
     tracer_graphiques(chemin_csv)
 

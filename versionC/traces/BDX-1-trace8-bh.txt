@@ -1,0 +1,110 @@
+############################################################
+PROBLEME DE TRANSPORT N°8 (5 fournisseurs x 2 clients)
+Methode initiale choisie : Balas-Hammer
+############################################################
+
+=== Matrice des couts unitaires ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        |  50 |  20 |        100 |
+| P2        |  10 |  50 |        200 |
+| P3        |  55 |  40 |        100 |
+| P4        |  35 |  45 |        200 |
+| P5        |  12 |   8 |        200 |
++-----------+-----+-----+------------+
+| Commandes | 300 | 500 |        800 |
++-----------+-----+-----+------------+
+
+--- Proposition initiale : Methode de Balas-Hammer ---
+  Etape 1 | Penalite max = 40 (Ligne P2)
+    -> Choix sur Ligne P2 : arete (P2, C1) [cout=10] <- 200
+  Etape 2 | Penalite max = 30 (Ligne P1)
+    -> Choix sur Ligne P1 : arete (P1, C2) [cout=20] <- 100
+  Etape 3 | Penalite max = 32 (Colonne C2)
+    -> Choix sur Colonne C2 : arete (P5, C2) [cout=8] <- 200
+  Etape 4 | Penalite max = 20 (Colonne C1)
+    -> Choix sur Colonne C1 : arete (P4, C1) [cout=35] <- 100
+  Etape 5 (derniere ligne/colonne) : arete (P3, C2) [cout=40] <- 100
+  Etape 6 (derniere ligne/colonne) : arete (P4, C2) [cout=45] <- 100
+
+=== Proposition initiale obtenue ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        |   0 | 100 |        100 |
+| P2        | 200 |   0 |        200 |
+| P3        |   0 | 100 |        100 |
+| P4        | 100 | 100 |        200 |
+| P5        |   0 | 200 |        200 |
++-----------+-----+-----+------------+
+| Commandes | 300 | 500 |        800 |
++-----------+-----+-----+------------+
+  Cout initial = 17600
+
+============================================================
+ITERATION 1
+============================================================
+
+=== Proposition de transport ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        |   0 | 100 |        100 |
+| P2        | 200 |   0 |        200 |
+| P3        |   0 | 100 |        100 |
+| P4        | 100 | 100 |        200 |
+| P5        |   0 | 200 |        200 |
++-----------+-----+-----+------------+
+| Commandes | 300 | 500 |        800 |
++-----------+-----+-----+------------+
+  Cout total actuel = 17600
+  Proposition non degeneree (arbre couvrant valide).
+
+  Potentiels calcules (base E(P1) = 0) :
+    Fournisseurs : E(P1)=0, E(P2)=0, E(P3)=20, E(P4)=25, E(P5)=-12
+    Clients      : E(C1)=-10, E(C2)=-20
+
+=== Table des couts potentiels ===
++------+----+----+
+|      | C1 | C2 |
++------+----+----+
+| P1   | 10 | 20 |
+| P2   | 10 | 20 |
+| P3   | 30 | 40 |
+| P4   | 35 | 45 |
+| P5   | -2 |  8 |
++------+----+----+
+
+=== Table des couts marginaux ===
++------+----+----+
+|      | C1 | C2 |
++------+----+----+
+| P1   | 40 |  0 |
+| P2   |  0 | 30 |
+| P3   | 25 |  0 |
+| P4   |  0 |  0 |
+| P5   | 14 |  0 |
++------+----+----+
+
+  Tous les couts marginaux sont >= 0 : PROPOSITION OPTIMALE !
+
+============================================================
+RESULTAT FINAL OPTIMAL
+============================================================
+
+=== Proposition de transport optimale ===
++-----------+-----+-----+------------+
+|           |  C1 |  C2 | Provisions |
++-----------+-----+-----+------------+
+| P1        |   0 | 100 |        100 |
+| P2        | 200 |   0 |        200 |
+| P3        |   0 | 100 |        100 |
+| P4        | 100 | 100 |        200 |
+| P5        |   0 | 200 |        200 |
++-----------+-----+-----+------------+
+| Commandes | 300 | 500 |        800 |
++-----------+-----+-----+------------+
+  Cout minimal de transport = 17600
+
+Termine en 1 iteration(s). Cout optimal = 17600.
