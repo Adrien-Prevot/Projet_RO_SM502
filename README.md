@@ -1,4 +1,4 @@
-# Projet de Recherche Opérationnelle — SM502 (EFREI)
+# Projet de Recherche Opérationnelle - SM502 (EFREI)
 
 ## Organisation du projet
 - `programme_principal.py` : menu interactif pour tester un problème (1 à 24) en Nord-Ouest ou Balas-Hammer.
